@@ -29,46 +29,60 @@ const Hero: React.FC = () => {
       </div>
 
       {/* The EternaCloud-style Floor Beams */}
-      <div
-        className="absolute top-[45%] left-0 right-0 bottom-0 z-10 pointer-events-none"
-        style={{ perspective: '1000px', perspectiveOrigin: '50% 0%' }}
-      >
+      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
 
-        {/* The Beam Plane */}
+        {/* Radial beams using conic gradient - 2D approach */}
         <div
-          className="absolute top-0 left-[-50%] w-[200%] h-[400%]"
+          className="absolute left-1/2 top-[55%] w-[200vw] h-[200vh] -translate-x-1/2"
           style={{
-            transformOrigin: 'top center',
-            transform: 'rotateX(75deg)',
             background: `conic-gradient(
-              from 270deg at 50% 0%,
-              #05050A 0deg,
-              #1e3a8a 45deg,
-              #05050A 52deg,
-              #3b82f6 58deg,
-              #05050A 65deg,
-              #6366f1 72deg,
-              #05050A 78deg,
-              #7c3aed 84deg,
-              #05050A 90deg,
-              #a855f7 96deg,
-              #05050A 102deg,
-              #d946ef 108deg,
-              #05050A 114deg,
-              #ec4899 120deg,
-              #05050A 126deg,
-              #f97316 135deg,
-              #05050A 145deg,
-              #05050A 180deg
+              from 180deg at 50% 0%,
+              transparent 0deg,
+              #1e3a8a 20deg,
+              transparent 25deg,
+              transparent 30deg,
+              #3b82f6 35deg,
+              transparent 40deg,
+              transparent 50deg,
+              #6366f1 55deg,
+              transparent 60deg,
+              transparent 70deg,
+              #7c3aed 75deg,
+              transparent 80deg,
+              transparent 85deg,
+              #a855f7 90deg,
+              transparent 95deg,
+              transparent 100deg,
+              #d946ef 105deg,
+              transparent 110deg,
+              transparent 120deg,
+              #ec4899 125deg,
+              transparent 130deg,
+              transparent 140deg,
+              #f97316 145deg,
+              transparent 150deg,
+              transparent 160deg,
+              #ea580c 165deg,
+              transparent 170deg,
+              transparent 180deg
             )`,
+            opacity: 0.7,
           }}
         />
 
-        {/* Horizon Fade */}
-        <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-[#05050A] via-[#05050A]/80 to-transparent z-20"></div>
+        {/* Soft glow overlay */}
+        <div
+          className="absolute left-1/2 top-[60%] w-[100vw] h-[60vh] -translate-x-1/2"
+          style={{
+            background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139, 92, 246, 0.3) 0%, transparent 70%)',
+          }}
+        />
 
-        {/* Side Vignettes */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#05050A] via-transparent to-[#05050A] z-20 opacity-70"></div>
+        {/* Bottom fade to blend with page */}
+        <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-[#05050A] to-transparent"></div>
+
+        {/* Side vignettes */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#05050A] via-transparent to-[#05050A] opacity-50"></div>
 
       </div>
     </section>
