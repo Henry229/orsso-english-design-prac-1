@@ -1,4 +1,4 @@
-import React from 'react';
+import TypingText from './TypingText';
 
 const Hero: React.FC = () => {
   return (
@@ -7,12 +7,14 @@ const Hero: React.FC = () => {
       {/* Content Container */}
       <div className="relative z-20 flex flex-col items-center text-center px-4 max-w-4xl mx-auto w-full">
         
-        {/* Gradient Bar */}
-        <div className="w-32 h-8 bg-gradient-to-r from-orange-400 via-pink-500 to-purple-500 mb-8 rounded-sm blur-[2px]"></div>
+        {/* Gradient Text Badge */}
+        <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-pink-500 to-orange-500 font-bold tracking-wide text-lg md:text-xl mb-8">
+          영어 회화 플랫폼
+        </span>
         
         {/* Main Headline */}
         <h1 className="text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-white mb-8 leading-[1.1]">
-          놀랍도록 쉬운 영어
+          <TypingText text="놀랍도록 쉬운 영어" speed={120} delay={200} />
         </h1>
 
         {/* Subtitle */}
@@ -30,59 +32,39 @@ const Hero: React.FC = () => {
 
       {/* The EternaCloud-style Floor Beams */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        
+        {/* Grain/Noise Overlay for texture */}
+        <div className="absolute inset-0 opacity-20 mix-blend-overlay z-20" 
+             style={{ 
+               backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` 
+             }} 
+        />
 
-        {/* Radial beams using conic gradient - 2D approach */}
+        {/* Image Graphic */}
+        <div className="absolute inset-0 z-0 flex items-center justify-center">
+            <img 
+                src="/hero_beams.png" 
+                alt="Hero Background" 
+                className="w-full h-full object-cover object-bottom opacity-100"
+            />
+        </div>
+
+        {/* Soft glow overlay - Center bloom */}
         <div
-          className="absolute left-1/2 top-[55%] w-[200vw] h-[200vh] -translate-x-1/2"
+          className="absolute left-1/2 top-[50%] w-[120vw] h-[60vh] -translate-x-1/2 mix-blend-screen"
           style={{
-            background: `conic-gradient(
-              from 180deg at 50% 0%,
-              transparent 0deg,
-              #1e3a8a 20deg,
-              transparent 25deg,
-              transparent 30deg,
-              #3b82f6 35deg,
-              transparent 40deg,
-              transparent 50deg,
-              #6366f1 55deg,
-              transparent 60deg,
-              transparent 70deg,
-              #7c3aed 75deg,
-              transparent 80deg,
-              transparent 85deg,
-              #a855f7 90deg,
-              transparent 95deg,
-              transparent 100deg,
-              #d946ef 105deg,
-              transparent 110deg,
-              transparent 120deg,
-              #ec4899 125deg,
-              transparent 130deg,
-              transparent 140deg,
-              #f97316 145deg,
-              transparent 150deg,
-              transparent 160deg,
-              #ea580c 165deg,
-              transparent 170deg,
-              transparent 180deg
-            )`,
-            opacity: 0.7,
+            background: 'radial-gradient(ellipse 60% 50% at 50% 0%, rgba(139, 92, 246, 0.3) 0%, transparent 70%)',
+            filter: 'blur(30px)',
           }}
         />
 
-        {/* Soft glow overlay */}
-        <div
-          className="absolute left-1/2 top-[60%] w-[100vw] h-[60vh] -translate-x-1/2"
-          style={{
-            background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139, 92, 246, 0.3) 0%, transparent 70%)',
-          }}
-        />
+        {/* Bottom fade to blend with page & HIDE WATERMARK */}
+        {/* The watermark is in the bottom right corner within the black area. 
+            This robust gradient ensures the bottom is solid black. */}
+        <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-[#05050A] via-[#05050A] to-transparent z-10"></div>
 
-        {/* Bottom fade to blend with page */}
-        <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-[#05050A] to-transparent"></div>
-
-        {/* Side vignettes */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#05050A] via-transparent to-[#05050A] opacity-50"></div>
+        {/* Side vignettes for depth */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#05050A] via-transparent to-[#05050A] opacity-90 z-10"></div>
 
       </div>
     </section>

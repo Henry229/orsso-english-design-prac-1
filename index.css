@@ -33,3 +33,32 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #555;
 }
+
+/* Cursor Blink Animation */
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-cursor-blink {
+  animation: cursor-blink 1s step-end infinite;
+}
+
+.neon-text {
+  color: #fff;
+  text-shadow:
+    0 0 7px #fff,
+    0 0 10px #fff,
+    0 0 21px #fff,
+    0 0 42px #0fa,
+    0 0 82px #0fa,
+    0 0 92px #0fa,
+    0 0 102px #0fa,
+    0 0 151px #0fa;
+  /* Adjusting to a Blue/White theme as per reference image (more Blue than Green/Mint) */
+  text-shadow:
+    0 0 2px #fff,
+    0 0 8px #00e6ff,
+    0 0 16px #00e6ff;
+  transition: text-shadow 0.5s ease-in-out;
+}
